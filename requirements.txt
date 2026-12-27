@@ -1,0 +1,9 @@
+duckdb>=1.1
+pandas>=2.1
+numpy>=1.26
+scikit-learn>=1.4
+networkx>=3.2
+streamlit>=1.50
+altair>=5
+anthropic>=0.40   # optional: AI-drafted audit issues when ANTHROPIC_API_KEY is set
+pytest>=8
