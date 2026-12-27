@@ -103,13 +103,13 @@ with tab_over:
             tag="datum.exceptions == 0 ? 'Pass' : format(datum.exceptions, ',')")
         y = alt.Y("label:N", sort=None, title=None, axis=alt.Axis(labelLimit=320))
         bars = base.mark_bar(size=16).encode(
-            x=alt.X("exceptions:Q", title="Exceptions"), y=y,
+            x=alt.X("exceptions:Q", title="Exceptions", axis=alt.Axis(tickMinStep=1, format="d")), y=y,
             color=alt.Color("status:N", scale=alt.Scale(domain=list(STATUS_COLORS), range=list(STATUS_COLORS.values())),
                             legend=None),
             tooltip=["control_id", "name", "population", "exceptions",
                      alt.Tooltip("exception_rate:Q", format=".2%"), alt.Tooltip("impact_amount:Q", format="$,.0f")])
         tags = base.mark_text(align="left", dx=6, fontSize=12).encode(
-            x="exceptions:Q", y=y, text="tag:N",
+            x=alt.X("exceptions:Q", title="Exceptions", axis=alt.Axis(tickMinStep=1, format="d")), y=y, text="tag:N",
             color=alt.Color("status:N", scale=alt.Scale(domain=list(STATUS_COLORS), range=list(STATUS_COLORS.values())),
                             legend=None))
         chart = (bars + tags).properties(height=30 * len(cr))
